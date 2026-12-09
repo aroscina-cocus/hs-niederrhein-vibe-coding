@@ -6,6 +6,8 @@ Das ist der Inhalt der bestehenden Studiengangsseite. Material zum Auswählen, K
 
 ## Harte Fakten
 
+- Hochschule Niederrhein, University of Applied Sciences
+- Studiengang: Master E-Commerce
 - Abschluss: Master of Science (M.Sc.)
 - Dauer: 3 Semester, 90 ECTS
 - Teilzeit möglich (dann 4 Semester Lehrveranstaltungen + Masterarbeit)
@@ -108,3 +110,7 @@ Raum J 210, Reinarzstr. 49, 47805 Krefeld
 ## Bewerbung
 
 Über das Online-Portal der Hochschule. Weitere Informationen bei der Zentralen Studienberatung.
+
+Offizielle Studiengangsseite: https://www.hs-niederrhein.de/wirtschaftsingenieurwesen/master-ecommerce/
+
+Das ist die einzige Adresse, auf die ein Bewerbungs-Button zeigen darf.

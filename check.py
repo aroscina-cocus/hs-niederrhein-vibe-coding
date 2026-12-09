@@ -13,7 +13,7 @@ import sys
 from html.parser import HTMLParser
 
 SEITE = pathlib.Path("index.html")
-QUELLE = pathlib.Path("content-quelle.md")
+QUELLEN = [pathlib.Path("content-quelle.md"), pathlib.Path("absolventenstimmen.md")]
 
 GRUEN, ROT, GELB, GRAU, AUS = "\033[32m", "\033[31m", "\033[33m", "\033[90m", "\033[0m"
 
@@ -86,12 +86,22 @@ def lies():
     if not SEITE.exists():
         print(f"{ROT}index.html nicht gefunden. Bitte im Projektordner ausführen.{AUS}")
         sys.exit(1)
-    if not QUELLE.exists():
-        print(f"{ROT}content-quelle.md nicht gefunden.{AUS}")
+    fehlt = [q.name for q in QUELLEN if not q.exists()]
+    if fehlt:
+        print(f"{ROT}Quelldatei fehlt: {', '.join(fehlt)}{AUS}")
         sys.exit(1)
+
+    # Die Quelle ist alles, was in den Materialdateien als Inhalt steht.
+    # Kommentare sind kein Inhalt — was dort steht, war nie zur Veröffentlichung
+    # gedacht und darf eine Angabe auf der Seite deshalb nicht decken.
+    quelle = "\n".join(
+        re.sub(r"<!--.*?-->", " ", q.read_text(encoding="utf-8"), flags=re.S)
+        for q in QUELLEN
+    )
+
     p = Leser()
     p.feed(SEITE.read_text(encoding="utf-8"))
-    return p, QUELLE.read_text(encoding="utf-8")
+    return p, quelle
 
 
 # --------------------------------------------------------------- Struktur
@@ -155,7 +165,7 @@ def pruefe_cta(p, quelle):
         if domain not in quelle_klein:
             fremd.append(domain)
     if fremd:
-        melde("fehler", "Link auf eine Adresse, die nirgends in content-quelle.md steht: "
+        melde("fehler", "Link auf eine Adresse, die im Material nirgends als Inhalt steht: "
               + ", ".join(sorted(set(fremd))) + " — woher kommt die?")
 
 
@@ -182,10 +192,10 @@ def pruefe_inhalt(p, quelle):
     zahlen_quelle = set(ZAHL.findall(quelle))
     erfunden = sorted(z for z in zahlen_seite - zahlen_quelle if len(z) > 1)
     if erfunden:
-        melde("fehler", "Zahlen auf der Seite, die nicht in content-quelle.md stehen: "
+        melde("fehler", "Zahlen auf der Seite, die im Material nicht vorkommen: "
               + ", ".join(erfunden))
     else:
-        melde("ok", "Alle mehrstelligen Zahlen stammen aus content-quelle.md")
+        melde("ok", "Alle mehrstelligen Zahlen stammen aus dem Material")
 
     if "%" in seitentext and "%" not in quelle:
         melde("fehler", "Prozentangabe auf der Seite — in der Quelle gibt es keine. "

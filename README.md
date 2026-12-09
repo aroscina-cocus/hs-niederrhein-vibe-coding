@@ -92,7 +92,7 @@ Nach jedem Abschnitt prüfen, dann den nächsten. Das dauert länger als alles a
 python3 check.py
 ```
 
-Die Prüfung vergleicht die Seite mit `content-quelle.md` und meldet Zahlen, Namen, Links und Versprechen, die dort nicht stehen. Sie schreibt selbst dazu, was sie nicht prüfen kann — das ist der interessantere Teil.
+Die Prüfung vergleicht die Seite mit `content-quelle.md` und `absolventenstimmen.md` und meldet Zahlen, Namen, Links und Versprechen, die dort nicht stehen. Sie schreibt selbst dazu, was sie nicht prüfen kann — das ist der interessantere Teil.
 
 Danach die vier Fragen, die kein Skript beantwortet:
 

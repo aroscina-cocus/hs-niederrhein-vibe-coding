@@ -18,7 +18,7 @@ Alle Inhalte auf der Seite sind auf Deutsch. Antworten im Chat ebenfalls auf Deu
 
 ## Inhalte
 
-Inhalte stammen ausschließlich aus `content-quelle.md`. Keine Fakten, Zahlen, Auszeichnungen, Rankings oder Erfolgsquoten erfinden oder ergänzen, auch keine plausibel klingenden.
+Inhalte stammen ausschließlich aus `content-quelle.md` und `absolventenstimmen.md`. Keine Fakten, Zahlen, Auszeichnungen, Rankings oder Erfolgsquoten erfinden oder ergänzen, auch keine plausibel klingenden.
 
 Wenn für einen Abschnitt Material fehlt: sag es, statt etwas zu erfinden.
 
