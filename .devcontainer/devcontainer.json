@@ -28,7 +28,7 @@
         "files.autoSaveDelay": 1000,
         "chat.useAgentsMdFile": true,
         "livePreview.openPreviewTarget": "Embedded Preview",
-        "livePreview.autoRefreshPreview": "On All Changes"
+        "livePreview.autoRefreshPreview": "On All Changes in Editor"
       }
     }
   },
