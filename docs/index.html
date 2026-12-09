@@ -109,6 +109,9 @@
     padding: 0.85rem 1rem; border-radius: 0 4px 4px 0; font-size: 0.92rem;
   }
   .note strong { color: var(--warn); }
+  figure { margin: 0 0 0.9rem; }
+  figure img { display: block; width: 100%; border-radius: 6px; border: 1px solid var(--line); }
+  figcaption { font-size: 0.84rem; color: var(--muted); margin-top: 0.45rem; }
   footer { padding-block: 2rem 0; color: var(--muted); font-size: 0.9rem; }
 </style>
 </head>
@@ -147,22 +150,39 @@
     <div class="step-head"><span class="num">03</span><h2>Codespace starten</h2></div>
     <div class="step-body">
       <p>In <em>eurem</em> Fork: grüner Button <strong>Code</strong> → Reiter <strong>Codespaces</strong> → <strong>Create codespace on main</strong>. Dauert ein bis zwei Minuten.</p>
+      <figure>
+        <img src="img/fork-codespace.jpg" alt="GitHub-Repo mit markiertem Fork-Button oben rechts und geöffnetem Code-Menü im Reiter Codespaces">
+        <figcaption>Oben rechts forken, dann über <strong>Code → Codespaces</strong> starten. Ein laufender Codespace erscheint später an derselben Stelle — darüber kommt ihr zurück hinein.</figcaption>
+      </figure>
       <p class="muted">Danach habt ihr VS Code im Browser, mit allen Dateien des Projekts.</p>
+      <div class="note" style="margin-top:1rem">
+        <strong>Die Umgebung kennt nur, was aufgeschrieben ist.</strong> Der Codespace ist kein Rechner, auf dem schon alles Mögliche installiert ist, sondern ein leerer Container, der aus <code>.devcontainer/devcontainer.json</code> gebaut wird. Was dort nicht steht, gibt es nicht — kein <code>python3</code>, keine Erweiterung, kein Werkzeug, egal was auf eurem eigenen Laptop liegt.
+        <p style="margin:.7rem 0 0">Das gilt auch umgekehrt: Was dort steht, haben alle gleich. Deshalb sieht eure Umgebung aus wie die am Nachbartisch, und deshalb lässt sich ein Fehler überhaupt gemeinsam suchen.</p>
+        <p style="margin:.7rem 0 0">Dieselbe Idee in <code>.claude/settings.json</code>: Dort steht, was der Agent ohne Rückfrage darf, wobei er fragen muss und was ihm gar nicht erst möglich ist. Beides sind Dateien im Repo — lesbar, änderbar, versioniert.</p>
+      </div>
     </div>
   </section>
 
   <section>
     <div class="step-head"><span class="num">04</span><h2>Vorschau öffnen</h2></div>
     <div class="step-body">
-      <p>Unten im Terminal eingeben:</p>
-      <div class="block">
-        <div class="block-bar">
-          <span class="block-label">Terminal</span>
-          <button class="copy" type="button" data-copy="python3 -m http.server 8000">Kopieren</button>
+      <p>Rechtsklick auf <code>index.html</code> → <strong>Show Preview</strong>.</p>
+      <p>Die Seite erscheint als Reiter neben dem Editor und lädt nach jeder Änderung von selbst neu. Kein Terminal, kein zweiter Tab, kein Popup.</p>
+      <div class="note" style="margin-top:1rem">
+        <strong>Lieber in einem richtigen Browser-Tab?</strong> Dann im Terminal einen kleinen Webserver starten:
+        <div class="block" style="margin:.7rem 0 .6rem">
+          <div class="block-bar">
+            <span class="block-label">Terminal</span>
+            <button class="copy" type="button" data-copy="python3 -m http.server 8000">Kopieren</button>
+          </div>
+          <pre>python3 -m http.server 8000</pre>
         </div>
-        <pre>python3 -m http.server 8000</pre>
+        Es erscheint ein Hinweis mit <em>Open in Browser</em>. Kommt er nicht oder passiert beim Klick nichts, blockiert euer Browser Popups: Reiter <strong>Ports</strong> neben „Terminal" → Rechtsklick auf Port 8000 → <em>Open in Browser</em>.
       </div>
-      <p>Es erscheint ein Hinweis mit <strong>Open in Browser</strong>. Draufklicken, Tab offen lassen. Nach jeder Änderung neu laden.</p>
+      <figure>
+        <img src="img/ports-vorschau.jpg" alt="VS Code im Codespace mit geöffnetem Ports-Reiter und markiertem Weltkugel-Symbol neben Port 8000">
+        <figcaption>Der Reiter <strong>Ports</strong> liegt neben „Terminal". Das Weltkugel-Symbol öffnet die Vorschau — ohne Popup.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -170,6 +190,7 @@
     <div class="step-head"><span class="num">05</span><h2>Lesen und planen</h2></div>
     <div class="step-body">
       <p><code>brief.md</code> ist die Aufgabe. <code>content-quelle.md</code> ist euer Material. Beides zuerst lesen.</p>
+      <p>Dazu einmal die bestehende Seite ansehen: <a href="https://www.hs-niederrhein.de/wirtschaftsingenieurwesen/master-ecommerce/">hs-niederrhein.de · Master E-Commerce</a> — das ist der Ausgangszustand, den ihr ablöst.</p>
       <p>Dann <code>plan.md</code> ausfüllen. Das ist der Teil, der über das Ergebnis entscheidet — der Agent liefert genau das, was im Plan steht, und was dort vage ist, wird auf der Seite vage.</p>
       <p>Claude hilft dabei, aber als <strong>Fragensteller</strong>, nicht als Autor. Diesen Prompt in <a href="https://claude.ai">claude.ai</a> benutzen:</p>
       <div class="block">
@@ -199,7 +220,23 @@ FEHLT hin statt es auszudenken.</pre>
   </section>
 
   <section>
-    <div class="step-head"><span class="num">06</span><h2>Sichern, bevor der Agent loslegt</h2></div>
+    <div class="step-head"><span class="num">06</span><h2>Plan gegenlesen lassen</h2></div>
+    <div class="step-body">
+      <p>Tauscht den Plan mit dem Nachbartisch. Die Aufgabe für die anderen ist nicht „gib Feedback", sondern:</p>
+      <div class="block">
+        <div class="block-bar">
+          <span class="block-label">Auftrag an den Nachbartisch</span>
+          <button class="copy" type="button" data-copy="Lies den Plan und beschreib uns, wie die Seite aussehen wird. Abschnitt für Abschnitt.">Kopieren</button>
+        </div>
+        <pre>Lies den Plan und beschreib uns, wie die Seite
+aussehen wird. Abschnitt für Abschnitt.</pre>
+      </div>
+      <p class="muted">Wo sie ins Raten kommen, ist eine Lücke. Notieren, zurückgeben, eigene Lücken füllen. Fünf Minuten — und sie ersparen euch eine halbe Stunde Nachbessern.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="step-head"><span class="num">07</span><h2>Sichern, bevor der Agent loslegt</h2></div>
     <div class="step-body">
       <p>Ein Commit als Wiederherstellungspunkt — damit könnt ihr jede spätere Änderung rückgängig machen.</p>
       <div class="block">
@@ -215,7 +252,7 @@ git commit -m "Plan steht"</pre>
   </section>
 
   <section>
-    <div class="step-head"><span class="num">07</span><h2>Übergeben</h2></div>
+    <div class="step-head"><span class="num">08</span><h2>Übergeben</h2></div>
     <div class="step-body">
       <p>Copilot-Chat öffnen (Seitenleiste, oder <code>Strg</code> + <code>Alt</code> + <code>I</code>), Agent-Modus wählen. <strong>Zwei Stufen, nicht alles auf einmal.</strong></p>
       <div class="block">
@@ -231,6 +268,16 @@ Typografie, Farben und Abstände fest. Noch keine
 ausformulierten Inhalte.</pre>
       </div>
       <p>Anschauen: Stimmt die Reihenfolge? Trägt die Gestaltung? Jetzt ist das Ändern noch billig.</p>
+      <p>Dann fragen, was ihr vergessen habt:</p>
+      <div class="block">
+        <div class="block-bar">
+          <span class="block-label">Lückenbericht</span>
+          <button class="copy" type="button" data-copy="Welche Entscheidungen hast du getroffen, die nicht in plan.md standen? Liste sie auf, ohne sie zu rechtfertigen.">Kopieren</button>
+        </div>
+        <pre>Welche Entscheidungen hast du getroffen, die nicht in
+plan.md standen? Liste sie auf, ohne sie zu rechtfertigen.</pre>
+      </div>
+      <p class="muted">Das ist die Liste eurer Lücken. Tragt sie in <code>plan.md</code> nach, bevor ihr weitermacht — sonst entscheidet der Agent sie beim nächsten Mal wieder selbst, nur anders.</p>
       <div class="block">
         <div class="block-bar">
           <span class="block-label">Stufe 2 — je Abschnitt, einzeln</span>
@@ -244,21 +291,36 @@ Nur diesen Abschnitt, sonst nichts ändern.</pre>
   </section>
 
   <section>
-    <div class="step-head"><span class="num">08</span><h2>Prüfen</h2></div>
+    <div class="step-head"><span class="num">09</span><h2>Prüfen</h2></div>
     <div class="step-body">
-      <p>Vorschau neu laden, dann vier Fragen:</p>
+      <p>Erst das, was eine Maschine prüfen kann. Im Terminal:</p>
+      <div class="block">
+        <div class="block-bar">
+          <span class="block-label">Terminal</span>
+          <button class="copy" type="button" data-copy="python3 check.py">Kopieren</button>
+        </div>
+        <pre>python3 check.py</pre>
+      </div>
+      <p>Die Prüfung vergleicht die Seite mit <code>content-quelle.md</code> und meldet Zahlen, Namen, Links und Versprechen, die dort nicht stehen. Was sie <em>nicht</em> prüfen kann, schreibt sie selbst dazu.</p>
+      <div class="note" style="margin-top:1rem">
+        Meldungen nicht selbst reparieren, sondern weitergeben:
+        <ul class="checks" style="margin-top:.6rem">
+          <li><em>„<code>python3 check.py</code> meldet Folgendes. Behebe es, ohne Inhalte zu erfinden."</em></li>
+        </ul>
+      </div>
+      <p style="margin-top:1rem">Dann die vier Fragen, die kein Skript beantwortet:</p>
       <ul class="checks">
         <li>Läuft es überhaupt?</li>
         <li>Stimmt der Inhalt, oder hat der Agent etwas dazuerfunden?</li>
         <li>Ergibt das Ergebnis fachlich Sinn?</li>
         <li>Kann der Agent die Lösung begründen?</li>
       </ul>
-      <p class="muted" style="margin-top:0.9rem">Plausibel aussehen und richtig sein ist nicht dasselbe.</p>
+      <p class="muted" style="margin-top:0.9rem">Plausibel aussehen und richtig sein ist nicht dasselbe. Ein grüner Haken ist kein gutes Ergebnis, nur ein formal korrektes.</p>
     </div>
   </section>
 
   <section>
-    <div class="step-head"><span class="num">09</span><h2>Ergebnis sichern</h2></div>
+    <div class="step-head"><span class="num">10</span><h2>Ergebnis sichern</h2></div>
     <div class="step-body">
       <p>Am Ende im Terminal:</p>
       <div class="block">
@@ -277,9 +339,22 @@ git push</pre>
   </section>
 
   <section>
-    <div class="step-head"><span class="num">10</span><h2>Wenn etwas klemmt</h2></div>
+    <div class="step-head"><span class="num">11</span><h2>Seite veröffentlichen</h2></div>
     <div class="step-body">
-      <p><strong>Vorschau bleibt weiß:</strong> Tab neu laden. Hilft das nicht, im Terminal <code>Strg</code> + <code>C</code> und den Befehl aus Schritt 4 erneut starten.</p>
+      <p>Eure Seite kann unter eurer eigenen Adresse im Netz stehen. In <em>eurem</em> Fork: <strong>Settings</strong> → links <strong>Pages</strong> → unter <em>Branch</em> <code>main</code> und <code>/ (root)</code> wählen → <strong>Save</strong>.</p>
+      <figure>
+        <img src="img/pages-veroeffentlichen.jpg" alt="GitHub-Einstellungen mit markiertem Pages-Eintrag und der Branch-Auswahl main / root">
+        <figcaption>Nach dem Speichern dauert es ein bis zwei Minuten. Danach liegt eure Seite unter <code>euer-name.github.io/hs-niederrhein-vibe-coding/</code>.</figcaption>
+      </figure>
+      <p class="muted">Vorher pushen, sonst veröffentlicht ihr den Stand von vor euren Änderungen.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="step-head"><span class="num">12</span><h2>Wenn etwas klemmt</h2></div>
+    <div class="step-body">
+      <p><strong>Vorschau bleibt weiß:</strong> Reiter schließen, Rechtsklick auf <code>index.html</code> → <em>Show Preview</em> neu öffnen. Beim Weg über den Webserver stattdessen <code>Strg</code> + <code>C</code> und den Befehl aus Schritt 4 erneut starten.</p>
+      <p><strong>Vorschau öffnet sich gar nicht:</strong> Popup-Blocker — das betrifft nur den Weg über den Browser-Tab. <em>Show Preview</em> aus Schritt 4 braucht kein Popup.</p>
       <p><strong>Agent antwortet nicht:</strong> Copilot ist auf eurem Konto noch nicht aktiv. Kurz auf <a href="https://github.com/copilot">github.com/copilot</a> prüfen.</p>
       <p><strong>Seite sieht schlimmer aus als vorher:</strong> Dem Agenten sagen, dass er die letzte Änderung rückgängig machen soll. Kaputtgehen kann nichts dauerhaft.</p>
       <div class="note" style="margin-top:1.1rem">

@@ -12,7 +12,12 @@ Ihr baut heute eine Landingpage für euren eigenen Studiengang. Ohne Programmier
 | `plan.md` | Euer Plan. Den schreibt ihr, bevor der Agent loslegt. |
 | `absolventenstimmen.md` | Zitate, die der Fachbereich geschickt hat. |
 | `AGENTS.md` | Regeln, an die sich der Agent hält. |
+| `check.py` | Prüfroutine für die fertige Seite. |
 | `assets/` | Platzhalterbilder. |
+| `.devcontainer/` | Beschreibt die Umgebung, in der ihr arbeitet. |
+| `.claude/settings.json` | Beschreibt, was ein Agent darf. Siehe unten. |
+
+Die letzten beiden tragen über den Workshop hinaus: **eine Umgebung kennt nur, was in einer Datei steht.** Der Codespace hat `python3` nicht, weil es irgendwo installiert war, sondern weil es in `devcontainer.json` steht. Wer eine Erweiterung vermisst, sucht nicht auf dem Rechner, sondern in dieser Datei.
 
 ## So läuft es
 
@@ -20,13 +25,17 @@ Ihr baut heute eine Landingpage für euren eigenen Studiengang. Ohne Programmier
 
 **2. Codespace starten.** In eurem Fork: grüner Button **Code** → Reiter **Codespaces** → **Create codespace on main**. Dauert ein, zwei Minuten. Danach habt ihr einen Editor im Browser.
 
-**3. Vorschau öffnen.** Im Terminal:
+**3. Vorschau öffnen.** Rechtsklick auf `index.html` → **Show Preview**.
+
+Die Seite erscheint als Reiter neben dem Editor und lädt nach jeder Änderung von selbst neu. Kein Terminal, kein zweiter Tab, kein Popup — das ist der Weg, der am wenigsten schiefgeht.
+
+Wer die Seite lieber in einem richtigen Browser-Tab sieht, startet im Terminal einen kleinen Webserver:
 
 ```
 python3 -m http.server 8000
 ```
 
-Es erscheint ein Hinweis mit **Open in Browser**. Draufklicken. Die Seite läuft jetzt in einem zweiten Tab. Den Tab offen lassen — nach jeder Änderung neu laden.
+Es erscheint ein Hinweis mit **Open in Browser**. Kommt der Hinweis nicht oder passiert beim Klick nichts, blockiert euer Browser Popups: Reiter **Ports** neben „Terminal" → Rechtsklick auf Port 8000 → *Open in Browser*.
 
 **4. Lesen.** `brief.md`, dann `content-quelle.md`.
 
@@ -42,7 +51,13 @@ Wenn ihr durch seid:
 
 Das Ergebnis in `plan.md` einfügen. Die FEHLT-Stellen füllt ihr selbst.
 
-**6. Sichern, bevor der Agent loslegt.** Im Terminal:
+**6. Plan gegenlesen lassen.** Tauscht den Plan mit dem Nachbartisch. Die Aufgabe für die anderen ist nicht „gib Feedback", sondern:
+
+> Lies den Plan und beschreib uns, wie die Seite aussehen wird. Abschnitt für Abschnitt.
+
+Wo sie ins Raten kommen, ist eine Lücke. Notieren, zurückgeben, eigene Lücken füllen. Fünf Minuten, und sie ersparen euch eine halbe Stunde Nachbessern.
+
+**7. Sichern, bevor der Agent loslegt.** Im Terminal:
 
 ```
 git add plan.md
@@ -51,7 +66,7 @@ git commit -m "Plan steht"
 
 Damit habt ihr einen Punkt, zu dem ihr jederzeit zurückkönnt — egal was der Agent gleich anstellt.
 
-**7. Übergeben — in zwei Stufen.** Copilot-Chat öffnen (Seitenleiste oder Strg+Alt+I), Agent-Modus wählen.
+**8. Übergeben — in zwei Stufen.** Copilot-Chat öffnen (Seitenleiste oder Strg+Alt+I), Agent-Modus wählen.
 
 Zuerst das Gerüst:
 
@@ -59,20 +74,36 @@ Zuerst das Gerüst:
 
 Anschauen. Stimmt die Reihenfolge? Trägt die Gestaltung? Das ist die Marketing-Entscheidung — jetzt ist sie noch billig zu ändern.
 
+Dann fragen, was ihr vergessen habt:
+
+> Welche Entscheidungen hast du getroffen, die nicht in `plan.md` standen? Liste sie auf, ohne sie zu rechtfertigen.
+
+Das ist die Liste eurer Lücken. Tragt sie in `plan.md` nach, bevor ihr weitermacht — sonst entscheidet der Agent sie beim nächsten Mal wieder selbst, nur anders.
+
 Dann Abschnitt für Abschnitt:
 
 > Fülle Abschnitt 1 mit dem Inhalt aus `plan.md`. Nur diesen Abschnitt, sonst nichts ändern.
 
 Nach jedem Abschnitt prüfen, dann den nächsten. Das dauert länger als alles auf einmal und ist der Grund, warum am Ende etwas Brauchbares dasteht.
 
-**8. Prüfen.** Vorschau neu laden. Dann die vier Fragen:
+**9. Prüfen.** Vorschau anschauen. Dann im Terminal:
+
+```
+python3 check.py
+```
+
+Die Prüfung vergleicht die Seite mit `content-quelle.md` und meldet Zahlen, Namen, Links und Versprechen, die dort nicht stehen. Sie schreibt selbst dazu, was sie nicht prüfen kann — das ist der interessantere Teil.
+
+Danach die vier Fragen, die kein Skript beantwortet:
 
 - Läuft es überhaupt?
 - Stimmt der Inhalt, oder hat der Agent etwas dazuerfunden?
 - Ergibt das Ergebnis fachlich Sinn?
 - Kann der Agent die Lösung begründen?
 
-**9. Nachschärfen.** Einzelne Änderungen, eine nach der anderen. Nicht fünf Dinge in einem Prompt.
+Was die Prüfung meldet, repariert ihr nicht selbst, sondern gebt es weiter: *„`python3 check.py` meldet Folgendes. Behebe es, ohne Inhalte zu erfinden."*
+
+**10. Nachschärfen.** Einzelne Änderungen, eine nach der anderen. Nicht fünf Dinge in einem Prompt.
 
 ## Ergebnis sichern
 
@@ -88,11 +119,50 @@ Oder über die Seitenleiste: drittes Symbol von oben (**Quellcodeverwaltung**), 
 
 Das funktioniert nur in eurem eigenen Fork. Ohne Push bleibt alles im Codespace — und der läuft irgendwann ab.
 
+## Seite veröffentlichen
+
+Eure Seite kann unter eurer eigenen Adresse im Netz stehen. In eurem Fork: **Settings** → links **Pages** → unter *Branch* `main` und `/ (root)` wählen → **Save**.
+
+Nach ein bis zwei Minuten liegt sie unter `euer-name.github.io/hs-niederrhein-vibe-coding/`.
+
+Vorher pushen, sonst veröffentlicht ihr den Stand von vor euren Änderungen.
+
+## Was den Agenten eigentlich bremst
+
+Vier Dinge in diesem Repo sollen dafür sorgen, dass der Agent nicht tut, was er nicht soll. Nur zwei davon sind Grenzen. Der Unterschied ist der Punkt.
+
+| | Was es ist | Gilt für |
+|---|---|---|
+| `.devcontainer/devcontainer.json` | **Grenze.** Was hier nicht steht, existiert in der Umgebung nicht. | alle |
+| `AGENTS.md` | **Bitte.** Der Agent liest sie und hält sich meistens daran. | Copilot und Claude Code |
+| `.claude/settings.json` | **Grenze.** Wird durchgesetzt, bevor der Agent gefragt wird. | nur Claude Code |
+| `check.py` | **Nachweis.** Findet hinterher, was durchgerutscht ist. | alle |
+
+Ihr arbeitet heute mit Copilot. Für euch gilt also Zeile 1, 2 und 4 — die eine echte Regel in Zeile 3 ist nicht eure.
+
+**Und das ist kein Versehen, sondern der Stand der Technik.** Copilot kennt keine Einstellung, die festlegt, welche Dateien ein Agent ändern darf. Für Terminal-Befehle gibt es eine Liste, aber die gehört in die persönlichen Einstellungen und lässt sich nicht mit dem Projekt ausliefern — und „nicht freigegeben" heißt dort „es fragt nach", nicht „es geht nicht".
+
+Praktisch heißt das: Zwischen „der Agent soll das Eingabematerial nicht ändern" und „der Agent kann das Eingabematerial nicht ändern" liegt bei euch heute nur ein Satz in einer Textdatei. Deshalb steht `check.py` am Ende dieses Ablaufs und nicht als Beiwerk daneben.
+
+### Was in `.claude/settings.json` steht
+
+Zum Vergleich, und weil ihr es in der Demo seht:
+
+- **Gesperrt:** Zugangsdaten lesen (`~/.ssh`, `~/.config/gh`, `.env`), Inhalte aus dem Netz holen (`curl`, `wget`, WebFetch), Eingabematerial ändern — `content-quelle.md`, `brief.md`, `plan.md`, `absolventenstimmen.md`, `AGENTS.md`, `check.py`
+- **Mit Rückfrage:** `git push`, `rm`, `mv`, `git reset`, `git checkout`
+- **Ohne Rückfrage:** `index.html` ändern, `git status`/`diff`/`log`/`add`/`commit`, `python3 check.py`
+
+`plan.md` steht bewusst bei den gesperrten Dateien. Euer Plan ist eure Entscheidung — der Agent liest ihn, er schreibt ihn nicht.
+
+Die Sperre fürs Nachladen trägt den Rest: Wenn der Agent nichts aus dem Netz holen kann, ist **alles auf der Seite, was nicht in `content-quelle.md` steht, erfunden.** Aus einer Vermutung wird eine prüfbare Aussage.
+
+Ein Satz aus der Dokumentation lohnt sich zu merken: *Permission rules are enforced by Claude Code, not by the model.* Eine eingeschleuste Anweisung kann den Agenten dazu bringen, etwas zu versuchen. Die Regel ändern kann sie nicht — sie steht an einer Stelle, die der Agent nie zu sehen bekommt.
+
 ## Wenn etwas kaputtgeht
 
 Alles ist versioniert. Ihr könnt nichts endgültig zerstören. Wenn eine Änderung das Ergebnis verschlimmert: dem Agenten sagen, dass er sie rückgängig machen soll.
 
-Wenn die Vorschau weiß bleibt: Tab neu laden. Wenn das nicht hilft, im Terminal Strg+C und den Befehl aus Schritt 3 erneut starten.
+Wenn die Vorschau weiß bleibt: Reiter schließen und über Rechtsklick → *Show Preview* neu öffnen. Beim Weg über den Webserver stattdessen im Terminal Strg+C und den Befehl aus Schritt 3 erneut starten.
 
 Wenn der Agent nicht antwortet: Copilot ist auf eurem Konto noch nicht aktiv. Kurz auf github.com/copilot nachsehen.
 

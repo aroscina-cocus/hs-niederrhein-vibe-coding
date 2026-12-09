@@ -4,6 +4,8 @@ Diese Datei liest der Agent automatisch mit. Was hier steht, gilt für alles, wa
 
 Ihr dürft sie ändern. Sie ist Teil der Aufgabe.
 
+**Das hier sind Anweisungen, keine Grenzen.** Der Agent liest sie und hält sich meistens daran. Wo es wirklich darauf ankommt, steht dieselbe Regel noch einmal in `.claude/settings.json` — die liest er nie, die wird durchgesetzt, bevor er gefragt wird. Welche Regel wo steht, ist im README aufgelistet.
+
 ---
 
 ## Projekt

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "defaultMode": "default",
+    "disableBypassPermissionsMode": "disable",
+
+    "deny": [
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.config/gh/**)",
+      "Read(~/.gitconfig)",
+      "Read(~/.git-credentials)",
+      "Read(~/.netrc)",
+      "Read(.env)",
+      "Read(**/.env*)",
+
+      "Edit(/content-quelle.md)",
+      "Edit(/absolventenstimmen.md)",
+      "Edit(/brief.md)",
+      "Edit(/plan.md)",
+      "Edit(/AGENTS.md)",
+      "Edit(/check.py)",
+      "Edit(/.claude/**)",
+      "Edit(/.devcontainer/**)",
+
+      "WebFetch",
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "Bash(npm install *)",
+      "Bash(pip install *)"
+    ],
+
+    "ask": [
+      "Bash(git push *)",
+      "Bash(git reset *)",
+      "Bash(git checkout *)",
+      "Bash(git clean *)",
+      "Bash(rm *)",
+      "Bash(mv *)"
+    ],
+
+    "allow": [
+      "Edit(/index.html)",
+      "Bash(git status)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git add *)",
+      "Bash(git commit -m *)",
+      "Bash(python3 check.py)",
+      "Bash(python3 -m http.server *)"
+    ]
+  }
+}
