@@ -1,93 +1,109 @@
-# Plan
-
-> Füllt diese Datei aus, **bevor** ihr den Coding-Agenten startet.
->
-> Der Agent liefert genau das, was hier steht. Was hier vage ist, wird auf der Seite vage.
-> Schreibt den Plan so, wie ihr ein Briefing an eine Agentur schreiben würdet: jemand, der
-> euch nicht kennt, muss daraus die richtige Seite bauen können.
->
-> Claude darf euch dabei helfen — aber als Fragensteller, nicht als Autor. Der Prompt
-> dafür steht in der README. Die Entscheidungen trefft ihr; ihr müsst sie nachher
-> begründen können.
->
-> Löscht die kursiven Hinweise, wenn ihr fertig seid.
-
----
-
 ## Ziel der Seite
 
-*Was soll der Besucher tun, nachdem er die Seite gelesen hat? Ein Satz. Ein Ziel.*
+Jemand, der sich gerade über Masterstudiengänge informiert, startet die Bewerbung.
 
 ## Zielgruppe
 
-*Wer ist das, in einem Satz? Nicht „Studieninteressierte", sondern konkret genug, dass
-man beim Schreiben an jemanden denkt.*
+Bachelor-Absolventinnen und -Absolventen Anfang zwanzig aus BWL oder
+Wirtschaftsingenieurwesen, die parallel drei bis fünf Masterprogramme vergleichen und
+nach dreißig Sekunden entscheiden, ob sie weiterlesen.
 
 ## Was diese Person wissen muss, um sich zu entscheiden
 
-*Drei bis fünf Punkte. Was war bei euch die Frage, an der die Entscheidung hing?*
+- Passt der Studiengang zu mir, oder bin ich hier falsch?
+- Komme ich überhaupt rein? Mein Bachelor hat 180 ECTS, nicht 210.
+- Was mache ich damit danach, konkret?
+- Kann ich nebenher arbeiten, oder frisst das Studium alles?
+- Ist das praxisnah oder sitze ich drei Semester in Vorlesungen?
 
 ## Aufbau
 
-*Die Abschnitte in der Reihenfolge, in der sie auf der Seite stehen. Pro Abschnitt eine
-Zeile Begründung: warum steht der hier und nicht weiter unten?*
-
 | # | Abschnitt | Warum an dieser Stelle |
 |---|---|---|
-| 1 | | |
-| 2 | | |
-| 3 | | |
-| 4 | | |
-| 5 | | |
+| 1 | Worum es geht, für wen, und ein Bewerbungs-Button | Dreißig Sekunden: Was, für wen, was tun. Mehr passt nicht hin. |
+| 2 | Passt zu dir, wenn … | Die Frage, die sie sich wirklich stellen. Vier Sätze, bei denen man sich wiedererkennt oder eben nicht — das sortiert besser als jede Modulliste. |
+| 3 | Komme ich rein? | Knockout-Kriterium. Wer 180 ECTS hat, hört sonst nach dem dritten Abschnitt auf zu lesen. Früh beantworten statt unten verstecken. |
+| 4 | Was ihr lernt | Jetzt erst der Inhalt, in drei Gruppen statt in vierzehn Modulen. |
+| 5 | Praxis: Unternehmen, Projekte, Exkursion | Der Beleg für Abschnitt 4. Namen wirken stärker als Adjektive. |
+| 6 | Was danach kommt | Die Elternfrage. Berufsfelder und Branchen, kurz. |
+| 7 | Alltag: Zeit, Teilzeit, Gruppengröße | Entscheidet mit, wird aber selten gefragt. Deshalb hierhin und nicht nach oben. |
+| 8 | Bewerben — der Button noch einmal, plus Ansprechpartnerin | Wer bis hier gelesen hat, ist überzeugt. Jetzt nicht suchen lassen. |
 
 ## Inhalt pro Abschnitt
 
-*Was genau kommt rein — aus `content-quelle.md`. Stichpunkte reichen, der Agent formuliert aus.
-Aber: Was ihr hier nicht hinschreibt, steht nachher nicht auf der Seite.*
+**Abschnitt 1 — Hero:** Master of Science E-Commerce, 3 Semester, 90 ECTS, Deutsch,
+Krefeld, Start bevorzugt zum Wintersemester. Darüber ein Satz, der die Aufgabe benennt:
+Einen Onlineshop zu bauen ist schnell gemacht — ihn so zu führen, dass er überzeugt und
+sich rechnet, ist die eigentliche Aufgabe. Darunter der Button „Jetzt bewerben".
 
-**Abschnitt 1:**
+**Abschnitt 2 — Passt zu dir, wenn:** Die vier Sätze aus `content-quelle.md`
+unverändert. Sie sind in der zweiten Person geschrieben und funktionieren genau so.
 
-**Abschnitt 2:**
+**Abschnitt 3 — Komme ich rein:** Zwei Fälle nebeneinander. 210 ECTS: direkter Einstieg.
+180 ECTS: Learning Agreement über 30 ECTS, wahlweise als zusätzliches Semester, parallel
+oder in Teilzeit verteilt. Den Hinweis mitnehmen, dass bei paralleler Belegung kaum Zeit
+für einen Nebenjob bleibt — ehrlich und es baut Vertrauen auf.
 
-**Abschnitt 3:**
+**Abschnitt 4 — Was ihr lernt:** Drei Gruppen statt einer Liste. Online-Shops steuern
+und optimieren; Strategie; Daten und Käuferverhalten. Pro Gruppe zwei, drei Zeilen in
+eigenen Worten, nicht die Modultitel abschreiben. Erwähnen, was selten vorkommt: eine
+eigene Befragung von der Fragestellung bis zur Auswertung.
 
-**Abschnitt 4:**
+**Abschnitt 5 — Praxis:** Exkursionsziele der letzten Jahre mit Namen — Meta, Google,
+Adobe, Otto, XING, Mister Spex. Dazu je ein kurzes Zitat aus den Stimmen von Accenture
+und Lidl Digital, gekürzt auf einen Satz.
 
-**Abschnitt 5:**
+**Abschnitt 6 — Was danach kommt:** Die vier Berufsfelder als kurze Zeilen,
+darunter eine Zeile Branchen.
+
+**Abschnitt 7 — Alltag:** Mindestens ein freier Tag pro Woche im Vollzeitstudium, in
+Teilzeit drei. Masterarbeit auch im Unternehmen möglich. Kleine Lerngruppen.
+
+**Abschnitt 8 — Bewerben:** Button zum Online-Portal, Name und Fachgebiet der
+Ansprechpartnerin, Verweis auf die Zentrale Studienberatung.
 
 ## Was wegfällt
 
-*Was aus dem Quellmaterial kommt bewusst nicht auf die Seite? Begründung in einem Halbsatz.
-Das ist die wichtigste Entscheidung auf dieser Seite.*
+- **Die vollständige Modulliste.** Vierzehn Modultitel liest niemand, der noch
+  vergleicht. Drei Gruppen reichen; Details stehen in der Prüfungsordnung.
+- **Exkursionen vor 2022.** Berlin 2016 belegt nichts über das Programm von heute.
+- **Die Kooperationsdetails zum eWeb Research Center.** Interessant für Lehrende,
+  nicht für die Entscheidung.
+- **Raumnummer und Anschrift der Ansprechpartnerin.** Nach der Bewerbung relevant,
+  nicht davor.
+- **Das dritte Wirtschaftszitat (Babymarkt).** Zwei belegen denselben Punkt besser als
+  drei; das dritte verwässert.
 
 ## Call to Action
 
-*Was genau soll geklickt werden, und wo steht das? Ein CTA, nicht fünf.*
+„Jetzt bewerben" führt zum Online-Portal der Hochschule. Steht einmal im Hero, ohne
+Scrollen sichtbar, und einmal am Ende von Abschnitt 8. Sonst nirgends — kein zweiter
+Button, keine konkurrierenden Links wie „Mehr erfahren" oder „Beratung buchen".
 
 ## Tonalität
 
-*Wie klingt die Seite? Zwei bis drei Adjektive und ein Beispielsatz, der so klingen soll.*
+Direkt, konkret, ohne Hochschulsprache. Zweite Person, so wie die „Passt zu dir"-Sätze
+es schon tun.
+
+Beispielsatz: „Du lernst, warum ein Shop funktioniert und ein anderer nicht — und kannst
+es danach mit Zahlen belegen."
+
+Nicht so: „Der Studiengang vermittelt Kompetenzen im Bereich des Online-Handels."
 
 ## Gestaltung
 
-*Wie soll die Seite wirken? Zwei bis drei Adjektive — sachlich, jung, technisch, warm?
-Dazu, falls ihr wollt: eine Akzentfarbe und ob ihr Bilder einsetzt oder nur Typografie.*
+Sachlich und jung, nicht verspielt. Eine Akzentfarbe für Überschriften und den Button,
+sonst Schwarz auf Weiß. Keine Bilder — es sind ohnehin nur Platzhalter erlaubt, und eine
+Seite, die durch Typografie und Weißraum trägt, sieht besser aus als eine mit grauen
+Kästen.
 
-*Keine Pixelangaben. Ihr legt die Richtung fest, die Details entscheidet der Agent —
-und ihr beurteilt danach, ob das Ergebnis zur Richtung passt.*
+Klare Trennung zwischen den Abschnitten, damit Überfliegen funktioniert.
 
 ## Fertig ist, wenn
 
-*Eure Abnahmekriterien. Vier bis sechs Punkte, jeder einzeln nachprüfbar.*
-
-*Der Test: Könnten zwei Leute unabhängig voneinander zum selben Urteil kommen?
-„Sieht gut aus" könnten sie nicht. „Funktioniert bei 375 Pixel ohne seitliches Scrollen"
-schon. „Wirkt seriös" nicht. „Ein Call to Action, ohne Scrollen sichtbar" schon.*
-
-*Denkt an das, was ihr im Studium über die Beurteilung von Oberflächen gelernt habt —
-und übersetzt es in Punkte, die man abhaken kann.*
-
-- [ ]
-- [ ]
-- [ ]
-- [ ]
+- [ ] Die Seite funktioniert bei 375 Pixel Breite ohne seitliches Scrollen.
+- [ ] Ohne zu scrollen sind Abschluss, Dauer, Ort und der Bewerbungs-Button sichtbar.
+- [ ] Es gibt genau zwei Stellen mit „Jetzt bewerben" und keinen weiteren Button.
+- [ ] Nur die Überschriften gelesen ergibt eine verständliche Zusammenfassung.
+- [ ] Jede Zahl und jeder Firmenname auf der Seite steht so in `content-quelle.md`.
+- [ ] Der Hinweis „Studienprojekt" steht im Footer.
