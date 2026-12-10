@@ -158,6 +158,17 @@ Die Sperre fürs Nachladen trägt den Rest: Wenn der Agent nichts aus dem Netz h
 
 Ein Satz aus der Dokumentation lohnt sich zu merken: *Permission rules are enforced by Claude Code, not by the model.* Eine eingeschleuste Anweisung kann den Agenten dazu bringen, etwas zu versuchen. Die Regel ändern kann sie nicht — sie steht an einer Stelle, die der Agent nie zu sehen bekommt.
 
+## Neue Dateien holen
+
+Wenn angesagt wird, dass es aktualisierte Dateien gibt — in dieser Reihenfolge:
+
+1. **Eigene Arbeit sichern:** `git add .` und `git commit -m "Zwischenstand"`
+2. **Fork aktualisieren:** auf der Startseite eures Forks **Sync fork** → **Update branch**. Steht dort *Discard commits*: nicht anklicken, das löscht eure Arbeit.
+3. **In den Codespace holen:** `git pull` — Schritt 2 ändert nur GitHub, nicht euren Editor.
+4. **Container neu bauen:** `Cmd/Strg + Shift + P` → *Codespaces: Rebuild Container*. Ohne das liegt eine neue `devcontainer.json` zwar auf der Platte, läuft aber nicht.
+
+Meldet Git einen Konflikt, habt ihr dieselbe Datei geändert wie die Vorlage. Nicht raten, nachfragen.
+
 ## Wenn etwas kaputtgeht
 
 Alles ist versioniert. Ihr könnt nichts endgültig zerstören. Wenn eine Änderung das Ergebnis verschlimmert: dem Agenten sagen, dass er sie rückgängig machen soll.

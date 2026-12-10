@@ -55,6 +55,12 @@
     font-family: var(--mono); font-size: 0.8rem; font-weight: 600;
     color: var(--accent); flex: none; padding-top: 0.15rem;
   }
+  .num.op { color: var(--warn); font-size: 1rem; line-height: 1; padding-top: 0.3rem; }
+  section.op { background: var(--warn-soft); border-radius: 6px;
+               padding-inline: 1rem; margin-block: 1.25rem; border-bottom: none; }
+  @media (min-width: 540px) { section.op .step-body { padding-left: 2.6rem; } }
+  section.op .block { background: var(--surface); }
+  ol.steps { margin: 0; padding-left: 1.25rem; display: grid; gap: 0.75rem; }
   h2 { font-size: 1.2rem; margin: 0; letter-spacing: -0.01em; min-width: 0; }
   .step-body { padding-left: 0; }
   @media (min-width: 540px) { .step-body { padding-left: 2.6rem; } }
@@ -158,7 +164,49 @@
       <div class="note" style="margin-top:1rem">
         <strong>Die Umgebung kennt nur, was aufgeschrieben ist.</strong> Der Codespace ist kein Rechner, auf dem schon alles Mögliche installiert ist, sondern ein leerer Container, der aus <code>.devcontainer/devcontainer.json</code> gebaut wird. Was dort nicht steht, gibt es nicht — kein <code>python3</code>, keine Erweiterung, kein Werkzeug, egal was auf eurem eigenen Laptop liegt.
         <p style="margin:.7rem 0 0">Das gilt auch umgekehrt: Was dort steht, haben alle gleich. Deshalb sieht eure Umgebung aus wie die am Nachbartisch, und deshalb lässt sich ein Fehler überhaupt gemeinsam suchen.</p>
-        <p style="margin:.7rem 0 0">Dieselbe Idee in <code>.claude/settings.json</code>: Dort steht, was der Agent ohne Rückfrage darf, wobei er fragen muss und was ihm gar nicht erst möglich ist. Beides sind Dateien im Repo — lesbar, änderbar, versioniert.</p>
+        <p style="margin:.7rem 0 0">Dieselbe Idee in <code>.claude/settings.json</code>: Dort steht, was ein Agent ohne Rückfrage darf, wobei er fragen muss und was ihm gar nicht erst möglich ist. Das gilt allerdings nur für Claude Code — <strong>Copilot kennt keine solche Datei</strong> und auch keine Einstellung, die Dateien vor einem Agenten schützt. Heute bremst ihn also nur <code>AGENTS.md</code>, und das ist eine Bitte, keine Grenze.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="op">
+    <div class="step-head"><span class="num op">↻</span><h2>Neue Dateien holen</h2></div>
+    <div class="step-body">
+      <p>Wenn im Workshop angesagt wird, dass es aktualisierte Dateien gibt. Gehört nicht in den normalen Ablauf — aber wenn, dann <strong>in dieser Reihenfolge</strong>.</p>
+      <ol class="steps">
+        <li>
+          <strong>Eigene Arbeit sichern.</strong> Im Terminal, sonst blockiert sie den nächsten Schritt:
+          <div class="block" style="margin:.5rem 0 0">
+            <div class="block-bar">
+              <span class="block-label">Terminal</span>
+              <button class="copy" type="button" data-copy="git add .
+git commit -m &quot;Zwischenstand&quot;">Kopieren</button>
+            </div>
+            <pre>git add .
+git commit -m "Zwischenstand"</pre>
+          </div>
+        </li>
+        <li>
+          <strong>Fork aktualisieren.</strong> Auf der Startseite <em>eures</em> Forks auf github.com, über der Dateiliste: <strong>Sync fork</strong> → <strong>Update branch</strong>.
+          <p style="margin:.5rem 0 0">Steht dort stattdessen <em>Discard commits</em>: nicht anklicken. Das löscht eure Arbeit. Hand heben.</p>
+        </li>
+        <li>
+          <strong>In den Codespace holen.</strong> Schritt 2 ändert nur den Fork auf GitHub — im Codespace liegen weiterhin die alten Dateien:
+          <div class="block" style="margin:.5rem 0 0">
+            <div class="block-bar">
+              <span class="block-label">Terminal</span>
+              <button class="copy" type="button" data-copy="git pull">Kopieren</button>
+            </div>
+            <pre>git pull</pre>
+          </div>
+        </li>
+        <li>
+          <strong>Container neu bauen.</strong> <code>Cmd/Strg</code> + <code>Shift</code> + <code>P</code> → <em>Codespaces: Rebuild Container</em>. Dauert ein bis zwei Minuten.
+          <p style="margin:.5rem 0 0">Nur nötig, wenn sich <code>.devcontainer/devcontainer.json</code> geändert hat — schadet aber nie. Ohne diesen Schritt liegt die neue Konfiguration zwar auf der Platte, läuft aber nicht.</p>
+        </li>
+      </ol>
+      <div class="note" style="margin-top:1rem">
+        <strong>Meldet Git einen Konflikt?</strong> Dann habt ihr dieselbe Datei geändert wie die Vorlage. Nicht raten, Hand heben — das ist in zwei Minuten geklärt und in zwanzig, wenn man es selbst versucht.
       </div>
     </div>
   </section>
@@ -301,7 +349,7 @@ Nur diesen Abschnitt, sonst nichts ändern.</pre>
         </div>
         <pre>python3 check.py</pre>
       </div>
-      <p>Die Prüfung vergleicht die Seite mit <code>content-quelle.md</code> und meldet Zahlen, Namen, Links und Versprechen, die dort nicht stehen. Was sie <em>nicht</em> prüfen kann, schreibt sie selbst dazu.</p>
+      <p>Die Prüfung vergleicht die Seite mit <code>content-quelle.md</code> und <code>absolventenstimmen.md</code> und meldet Zahlen, Namen, Links und Versprechen, die dort nicht stehen. Was sie <em>nicht</em> prüfen kann, schreibt sie selbst dazu.</p>
       <div class="note" style="margin-top:1rem">
         Meldungen nicht selbst reparieren, sondern weitergeben:
         <ul class="checks" style="margin-top:.6rem">
