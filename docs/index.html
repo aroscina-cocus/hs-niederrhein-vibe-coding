@@ -134,12 +134,16 @@
   <section>
     <div class="step-head"><span class="num">01</span><h2>Vorher: drei Accounts</h2></div>
     <div class="step-body">
-      <p class="muted">Jeweils mit privater E-Mail-Adresse, nicht mit der Hochschuladresse. Zusammen etwa zehn Minuten.</p>
+      <p class="muted">Zusammen etwa zehn Minuten. Die E-Mail-Adresse ist frei wählbar.</p>
       <ol class="accounts">
         <li><span class="label">GitHub-Konto anlegen</span> <a href="https://github.com/signup">github.com/signup</a></li>
         <li><span class="label">Copilot Free aktivieren</span> <a href="https://github.com/copilot">github.com/copilot</a></li>
         <li><span class="label">Claude-Konto anlegen</span> <a href="https://claude.ai">claude.ai</a></li>
       </ol>
+      <div class="note" style="margin-top:1rem">
+        <strong>Mit der Hochschuladresse bekommt ihr mehr.</strong> Die Hochschule hat Zugang zu GitHub Education. Wer das GitHub-Konto mit der Hochschuladresse anlegt und sich anschließend unter <code>github.com/settings/education/benefits</code> als Studierende oder Studierender verifiziert, erhält den Copilot-Student-Plan statt Copilot Free — mit höheren Kontingenten.
+        <p style="margin:.7rem 0 0">Die Verifizierung verlangt einen Nachweis über das Studium und kann nach der Genehmigung noch einige Tage dauern. Plant das also nicht für den Workshop-Tag ein. Für alles, was hier beschrieben ist, genügt Copilot Free.</p>
+      </div>
       <p class="muted">Keine Installation nötig. Alles läuft im Browser.</p>
     </div>
   </section>
@@ -162,9 +166,9 @@
       </figure>
       <p class="muted">Danach habt ihr VS Code im Browser, mit allen Dateien des Projekts.</p>
       <div class="note" style="margin-top:1rem">
-        <strong>Die Umgebung kennt nur, was aufgeschrieben ist.</strong> Der Codespace ist kein Rechner, auf dem schon alles Mögliche installiert ist, sondern ein leerer Container, der aus <code>.devcontainer/devcontainer.json</code> gebaut wird. Was dort nicht steht, gibt es nicht — kein <code>python3</code>, keine Erweiterung, kein Werkzeug, egal was auf eurem eigenen Laptop liegt.
-        <p style="margin:.7rem 0 0">Das gilt auch umgekehrt: Was dort steht, haben alle gleich. Deshalb sieht eure Umgebung aus wie die am Nachbartisch, und deshalb lässt sich ein Fehler überhaupt gemeinsam suchen.</p>
-        <p style="margin:.7rem 0 0">Dieselbe Idee in <code>.claude/settings.json</code>: Dort steht, was ein Agent ohne Rückfrage darf, wobei er fragen muss und was ihm gar nicht erst möglich ist. Das gilt allerdings nur für Claude Code — <strong>Copilot kennt keine solche Datei</strong> und auch keine Einstellung, die Dateien vor einem Agenten schützt. Heute bremst ihn also nur <code>AGENTS.md</code>, und das ist eine Bitte, keine Grenze.</p>
+        <strong>Die Umgebung enthält genau das, was konfiguriert ist.</strong> Ein Codespace wird aus <code>.devcontainer/devcontainer.json</code> erzeugt. Diese Datei bestimmt das Basis-System, die installierten Programme und die Erweiterungen in VS Code. Was dort nicht eingetragen ist, steht im Container nicht zur Verfügung — auch dann nicht, wenn es auf eurem eigenen Rechner vorhanden ist.
+        <p style="margin:.7rem 0 0">Umgekehrt gilt dasselbe: Alle Teilnehmenden arbeiten in einer identischen Umgebung. Unterschiede zwischen zwei Arbeitsplätzen gehen damit nicht auf die Konfiguration zurück, und ein Fehler lässt sich nachvollziehen.</p>
+        <p style="margin:.7rem 0 0">Nach demselben Prinzip regelt <code>.claude/settings.json</code> die Rechte eines Agenten: welche Aktionen ohne Rückfrage ausgeführt werden, welche bestätigt werden müssen und welche unterbunden sind. Diese Datei wertet allerdings nur Claude Code aus. <strong>Copilot kennt weder sie noch eine vergleichbare Einstellung</strong>, die Dateien vor einem Agenten schützt. Dort wirkt ausschließlich <code>AGENTS.md</code> — und deren Inhalt ist eine Anweisung an das Modell, keine technische Grenze.</p>
       </div>
     </div>
   </section>
@@ -172,10 +176,10 @@
   <section class="op">
     <div class="step-head"><span class="num op">↻</span><h2>Neue Dateien holen</h2></div>
     <div class="step-body">
-      <p>Wenn im Workshop angesagt wird, dass es aktualisierte Dateien gibt. Gehört nicht in den normalen Ablauf — aber wenn, dann <strong>in dieser Reihenfolge</strong>.</p>
+      <p>Im Original-Repo kann sich auch nach dem Workshop noch etwas ändern. Um den aktuellen Stand zu übernehmen, geht ihr in den folgenden vier Schritten vor. Die Reihenfolge ist dabei entscheidend.</p>
       <ol class="steps">
         <li>
-          <strong>Eigene Arbeit sichern.</strong> Im Terminal, sonst blockiert sie den nächsten Schritt:
+          <strong>Eigene Arbeit sichern.</strong> Git bricht den späteren Abgleich ab, solange nicht committete Änderungen vorliegen. Haltet euren Zwischenstand deshalb zuerst fest:
           <div class="block" style="margin:.5rem 0 0">
             <div class="block-bar">
               <span class="block-label">Terminal</span>
@@ -188,10 +192,22 @@ git commit -m "Zwischenstand"</pre>
         </li>
         <li>
           <strong>Fork aktualisieren.</strong> Auf der Startseite <em>eures</em> Forks auf github.com, über der Dateiliste: <strong>Sync fork</strong> → <strong>Update branch</strong>.
-          <p style="margin:.5rem 0 0">Steht dort stattdessen <em>Discard commits</em>: nicht anklicken. Das löscht eure Arbeit. Hand heben.</p>
+          <p style="margin:.5rem 0 0"><strong>Steht dort stattdessen <em>Discard commits</em>: nicht anklicken.</strong> Diese Option verwirft eure Commits. Verwendet in diesem Fall das Terminal; die folgenden Befehle übernehmen die Änderungen, ohne etwas zu löschen:</p>
+          <div class="block" style="margin:.5rem 0 0">
+            <div class="block-bar">
+              <span class="block-label">Terminal</span>
+              <button class="copy" type="button" data-copy="git remote add upstream https://github.com/aroscina-cocus/hs-niederrhein-vibe-coding.git
+git fetch upstream
+git merge upstream/main">Kopieren</button>
+            </div>
+            <pre>git remote add upstream https://github.com/aroscina-cocus/hs-niederrhein-vibe-coding.git
+git fetch upstream
+git merge upstream/main</pre>
+          </div>
+          <p style="margin:.5rem 0 0">Die erste Zeile verbindet euren Codespace einmalig mit dem Original-Repo; bei späteren Aktualisierungen genügen die beiden folgenden. Die letzte Zeile überträgt die Dateien direkt in euren Codespace. Schritt 3 entfällt auf diesem Weg deshalb, und ihr macht mit Schritt 4 weiter.</p>
         </li>
         <li>
-          <strong>In den Codespace holen.</strong> Schritt 2 ändert nur den Fork auf GitHub — im Codespace liegen weiterhin die alten Dateien:
+          <strong>In den Codespace holen.</strong> Schritt 2 hat nur euren Fork auf GitHub aktualisiert. In eurem Codespace liegen immer noch die alten Dateien, und die holt ihr euch jetzt:
           <div class="block" style="margin:.5rem 0 0">
             <div class="block-bar">
               <span class="block-label">Terminal</span>
@@ -202,11 +218,61 @@ git commit -m "Zwischenstand"</pre>
         </li>
         <li>
           <strong>Container neu bauen.</strong> <code>Cmd/Strg</code> + <code>Shift</code> + <code>P</code> → <em>Codespaces: Rebuild Container</em>. Dauert ein bis zwei Minuten.
-          <p style="margin:.5rem 0 0">Nur nötig, wenn sich <code>.devcontainer/devcontainer.json</code> geändert hat — schadet aber nie. Ohne diesen Schritt liegt die neue Konfiguration zwar auf der Platte, läuft aber nicht.</p>
+          <p style="margin:.5rem 0 0">Erforderlich ist dieser Schritt nur, wenn sich <code>.devcontainer/devcontainer.json</code> geändert hat; in allen anderen Fällen ist er folgenlos. Ohne Rebuild liegt die neue Konfiguration zwar im Dateisystem, der laufende Container verwendet jedoch weiterhin die alte. Ein Update bleibt dann scheinbar wirkungslos.</p>
         </li>
       </ol>
+      <h3 style="margin:1.4rem 0 .6rem;font-size:1rem">Wenn Git einen Konflikt meldet</h3>
+      <p>Git nennt die betroffenen Dateien — in der Ausgabe als <code>CONFLICT … in &lt;datei&gt;</code>, und jederzeit wieder abrufbar mit <code>git status</code> unter <em>Unmerged paths</em>. Welche Fassung gewinnt, hängt davon ab, wem die Datei gehört:</p>
+      <ul class="checks" style="margin-bottom:.9rem">
+        <li><code>index.html</code> und <code>plan.md</code> — <strong>immer eure Fassung.</strong> Das ist eure Arbeit; die Vorlage hat dort nur den leeren Ausgangszustand.</li>
+        <li><code>AGENTS.md</code> — eure Fassung, aber eine Zeile angleichen. Siehe unten.</li>
+        <li>alles andere — die Fassung aus der Vorlage.</li>
+      </ul>
+      <p>Für die erste Gruppe müsst ihr nichts von Hand bearbeiten. Nennt einfach die Dateien, die Git gemeldet hat:</p>
+      <div class="block">
+        <div class="block-bar">
+          <span class="block-label">Terminal</span>
+          <button class="copy" type="button" data-copy="git checkout --ours index.html plan.md
+git add index.html plan.md">Kopieren</button>
+        </div>
+        <pre>git checkout --ours index.html plan.md
+git add index.html plan.md</pre>
+      </div>
+      <p><code>--ours</code> heißt „meine Fassung behalten". In <code>plan.md</code> verzichtet ihr damit auf den neuen Abschnitt <em>Gestaltung</em> aus der Vorlage — den könnt ihr später von Hand ergänzen, wenn ihr ihn braucht.</p>
+      <p>Bleibt danach <code>AGENTS.md</code> übrig, öffnet sie. An der strittigen Stelle hat Git beide Fassungen untereinander geschrieben:</p>
+      <div class="block">
+        <div class="block-bar"><span class="block-label">So sieht ein Konflikt aus</span></div>
+        <pre>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+eure Fassung
+=======
+die Fassung aus der Vorlage
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; origin/main</pre>
+      </div>
+      <p>Ihr entscheidet, was stehen bleibt, und löscht die drei Markierungszeilen (<code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>) mit weg. VS Code bietet darüber auch Knöpfe an — <em>Accept Current</em> ist eure Fassung, <em>Accept Incoming</em> die der Vorlage, <em>Accept Both</em> behält beide. Das funktioniert übrigens in jeder Datei; der Befehl oben ist nur die schnellere Abkürzung für „alles meins".</p>
+      <div class="note">
+        <strong>Für <code>AGENTS.md</code> ist die richtige Antwort: eure Fassung behalten und eine Zeile angleichen.</strong> Unter „Inhalte" muss am Ende stehen:
+        <div class="block" style="margin:.7rem 0 .6rem">
+          <div class="block-bar">
+            <span class="block-label">AGENTS.md</span>
+            <button class="copy" type="button" data-copy="Inhalte stammen ausschließlich aus `content-quelle.md` und `absolventenstimmen.md`.">Kopieren</button>
+          </div>
+          <pre>Inhalte stammen ausschließlich aus `content-quelle.md`
+und `absolventenstimmen.md`.</pre>
+        </div>
+        Fehlt <code>absolventenstimmen.md</code> in dieser Zeile, bleiben die Zitate unangetastet — der Agent hält sich an eure Regel.
+      </div>
+      <p style="margin-top:1rem">Danach im Terminal abschließen:</p>
+      <div class="block">
+        <div class="block-bar">
+          <span class="block-label">Terminal</span>
+          <button class="copy" type="button" data-copy="git add .
+git commit -m &quot;Konflikt geloest&quot;">Kopieren</button>
+        </div>
+        <pre>git add .
+git commit -m "Konflikt geloest"</pre>
+      </div>
       <div class="note" style="margin-top:1rem">
-        <strong>Meldet Git einen Konflikt?</strong> Dann habt ihr dieselbe Datei geändert wie die Vorlage. Nicht raten, Hand heben — das ist in zwei Minuten geklärt und in zwanzig, wenn man es selbst versucht.
+        <strong>Wenn ihr nicht weiterkommt:</strong> <code>git merge --abort</code> stellt den Stand vor dem Abgleich wieder her. Dabei geht nichts verloren; ihr habt lediglich die neuen Dateien noch nicht übernommen und könnt den Vorgang erneut starten.
       </div>
     </div>
   </section>

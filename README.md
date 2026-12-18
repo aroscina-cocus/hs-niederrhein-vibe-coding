@@ -160,14 +160,27 @@ Ein Satz aus der Dokumentation lohnt sich zu merken: *Permission rules are enfor
 
 ## Neue Dateien holen
 
-Wenn angesagt wird, dass es aktualisierte Dateien gibt — in dieser Reihenfolge:
+Im Original-Repo kann sich auch nach dem Workshop noch etwas ändern. Wenn ihr den neuen Stand haben wollt, geht ihr am besten so vor. Die Reihenfolge ist dabei wichtiger, als sie aussieht.
 
 1. **Eigene Arbeit sichern:** `git add .` und `git commit -m "Zwischenstand"`
 2. **Fork aktualisieren:** auf der Startseite eures Forks **Sync fork** → **Update branch**. Steht dort *Discard commits*: nicht anklicken, das löscht eure Arbeit.
 3. **In den Codespace holen:** `git pull` — Schritt 2 ändert nur GitHub, nicht euren Editor.
 4. **Container neu bauen:** `Cmd/Strg + Shift + P` → *Codespaces: Rebuild Container*. Ohne das liegt eine neue `devcontainer.json` zwar auf der Platte, läuft aber nicht.
 
-Meldet Git einen Konflikt, habt ihr dieselbe Datei geändert wie die Vorlage. Nicht raten, nachfragen.
+Bietet GitHub in Schritt 2 nur *Discard commits* an: nicht anklicken, das löscht eure Arbeit. Stattdessen einmalig `git remote add upstream https://github.com/aroscina-cocus/hs-niederrhein-vibe-coding.git`, dann `git fetch upstream` und `git merge upstream/main`.
+
+**Konflikt?** Git nennt die betroffenen Dateien (`CONFLICT … in <datei>`, später wieder sichtbar mit `git status`). Welche Fassung gewinnt, hängt davon ab, wem die Datei gehört:
+
+- `index.html` und `plan.md` — **immer eure Fassung.** Das ist eure Arbeit, die Vorlage hat dort nur den leeren Ausgangszustand. Dafür reicht `git checkout --ours index.html plan.md` und `git add index.html plan.md`; in `plan.md` verzichtet ihr damit auf den neuen Abschnitt *Gestaltung*, den ihr bei Bedarf von Hand ergänzen könnt.
+- `AGENTS.md` — eure Fassung, aber eine Zeile angleichen. Öffnet sie, entscheidet an der markierten Stelle, was stehen bleibt, und löscht die Zeilen mit `<<<<<<<`, `=======` und `>>>>>>>` mit weg. Die Zeile, auf die es ankommt, muss am Ende lauten:
+
+```
+Inhalte stammen ausschließlich aus `content-quelle.md` und `absolventenstimmen.md`.
+```
+
+Fehlt `absolventenstimmen.md` dort, bleiben die Zitate unangetastet — der Agent hält sich an eure Regel. Danach `git add .` und `git commit -m "Konflikt geloest"`.
+
+Verheddert? `git merge --abort` setzt alles auf den Stand vor dem Pull zurück. Es geht nichts verloren.
 
 ## Wenn etwas kaputtgeht
 
